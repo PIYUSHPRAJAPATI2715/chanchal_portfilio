@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chanchal Amauriya | Flutter Developer</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #050914;
+      --bg-soft:#0b1224;
+      --card:#0e1730;
+      --text:#e6edf7;
+      --muted:#9fb0c7;
+      --primary:#4fc3f7;   /* Flutter-ish light blue */
+      --primary2:#7c4dff;  /* Flutter-ish purple */
+      --accent:#00e5ff;    /* cyan glow */
+      --good:#2ee6a6;
+      --radius:18px;
+      --shadow: 0 12px 40px rgba(0,0,0,.45);
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto;
+      background: radial-gradient(1200px 800px at 10% -10%, #152a7a55, transparent),
+                  radial-gradient(900px 700px at 90% 10%, #7c4dff33, transparent),
+                  var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    /* ====== Animated Background Blobs ====== */
+    .bg-blob{
+      position:fixed; inset:auto;
+      width:420px; height:420px; filter:blur(70px);
+      opacity:.35; z-index:-1; border-radius:50%;
+      animation: float 12s ease-in-out infinite;
+      transform: translateZ(0);
+    }
+    .blob1{ background:var(--primary); top:-120px; left:-120px;}
+    .blob2{ background:var(--primary2); bottom:-160px; right:-140px; animation-delay: -4s;}
+    .blob3{ background:var(--accent); top:40%; left:60%; width:320px;height:320px; animation-delay:-8s;}
+    @keyframes float{
+      0%,100%{transform:translate(0,0) scale(1);}
+      50%{transform:translate(40px,-30px) scale(1.08);}
+    }
+
+    /* ====== Layout ====== */
+    .container{ width:min(1150px,92%); margin:auto; }
+    section{ padding:90px 0; position:relative; }
+    .section-title{
+      font-size:2.1rem; font-weight:700; letter-spacing:.5px;
+      display:flex; align-items:center; gap:12px; margin-bottom:30px;
+    }
+    .section-title span{
+      height:6px; width:42px; border-radius:999px;
+      background: linear-gradient(90deg,var(--primary),var(--primary2));
+      box-shadow:0 0 20px #4fc3f788;
+    }
+    p{color:var(--muted); line-height:1.8;}
+    a{color:inherit;text-decoration:none;}
+
+    /* ====== Navbar ====== */
+    nav{
+      position:fixed; top:14px; left:50%; transform:translateX(-50%);
+      width:min(1100px,94%); z-index:10;
+      background: rgba(10,15,33,.65);
+      backdrop-filter: blur(12px);
+      border:1px solid #ffffff10;
+      border-radius:999px; padding:10px 16px;
+      display:flex; justify-content:space-between; align-items:center;
+      box-shadow: var(--shadow);
+      animation: navIn .9s ease both;
+    }
+    @keyframes navIn{
+      from{opacity:0; transform:translate(-50%,-20px);}
+      to{opacity:1; transform:translate(-50%,0);}
+    }
+    .brand{
+      font-weight:700; letter-spacing:.5px;
+      display:flex; align-items:center; gap:8px;
+    }
+    .brand-dot{
+      width:10px;height:10px;border-radius:50%;
+      background:linear-gradient(45deg,var(--primary),var(--primary2));
+      box-shadow:0 0 12px var(--accent);
+    }
+    .nav-links{display:flex; gap:14px; font-size:.95rem;}
+    .nav-links a{
+      padding:8px 12px; border-radius:999px; color:var(--muted);
+      transition:.25s ease;
+    }
+    .nav-links a:hover{
+      color:var(--text);
+      background:#ffffff12;
+      transform:translateY(-2px);
+    }
+    .nav-cta{
+      padding:8px 14px; border-radius:999px;
+      background:linear-gradient(90deg,var(--primary),var(--primary2));
+      font-weight:600; font-size:.9rem;
+      box-shadow:0 6px 18px #4fc3f744;
+      transition:.25s ease;
+    }
+    .nav-cta:hover{transform:translateY(-2px) scale(1.03);}
+
+    /* ====== Hero ====== */
+    .hero{
+      min-height:100vh; display:grid; place-items:center;
+      padding-top:120px;
+    }
+    .hero-grid{
+      display:grid; grid-template-columns:1.2fr .8fr; gap:30px;
+      align-items:center;
+    }
+    .hero-badge{
+      display:inline-flex; gap:8px; align-items:center;
+      background:#ffffff10; color:var(--muted);
+      border:1px solid #ffffff18;
+      padding:8px 12px; border-radius:999px; font-size:.9rem;
+      animation: fadeUp 1s ease .1s both;
+    }
+    .hero h1{
+      font-size:3.1rem; line-height:1.15; margin:14px 0 8px;
+      animation: fadeUp 1s ease .2s both;
+    }
+    .gradient-text{
+      background:linear-gradient(90deg,var(--primary),var(--primary2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      text-shadow:0 0 18px #4fc3f744;
+    }
+    .hero-sub{
+      font-size:1.05rem; max-width:700px;
+      animation: fadeUp 1s ease .35s both;
+    }
+    .hero-actions{
+      margin-top:18px; display:flex; flex-wrap:wrap; gap:12px;
+      animation: fadeUp 1s ease .5s both;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 18px; border-radius:12px; font-weight:600;
+      border:1px solid #ffffff1c; background:#ffffff08;
+      transition:.25s ease; cursor:pointer;
+    }
+    .btn:hover{transform:translateY(-3px); background:#ffffff12;}
+    .btn-primary{
+      background:linear-gradient(90deg,var(--primary),var(--primary2));
+      border:none; box-shadow:0 6px 20px #7c4dff3a;
+    }
+    .btn-primary:hover{box-shadow:0 8px 26px #4fc3f766;}
+
+    /* hero card */
+    .hero-card{
+      background:linear-gradient(180deg,#0d1530,#0b1024);
+      border:1px solid #ffffff10; border-radius:22px; padding:18px;
+      box-shadow:var(--shadow);
+      position:relative; overflow:hidden;
+      animation: pop .9s ease .4s both;
+    }
+    @keyframes pop{
+      from{opacity:0; transform:translateY(18px) scale(.97);}
+      to{opacity:1; transform:translateY(0) scale(1);}
+    }
+    .hero-card::after{
+      content:""; position:absolute; inset:-40% -20% auto auto;
+      width:220px; height:220px;
+      background:radial-gradient(circle,var(--primary),transparent 60%);
+      opacity:.6; filter:blur(20px);
+      animation: pulse 3.5s ease-in-out infinite;
+    }
+    @keyframes pulse{
+      0%,100%{transform:scale(1);}
+      50%{transform:scale(1.2);}
+    }
+    .mini{
+      display:grid; gap:10px; margin-top:14px;
+    }
+    .mini-item{
+      background:#ffffff08; border:1px solid #ffffff10;
+      padding:12px; border-radius:14px; display:flex; justify-content:space-between;
+      transition:.25s ease;
+    }
+    .mini-item:hover{transform:translateX(4px); background:#ffffff12;}
+    .mini-item b{color:var(--text);}
+    .mini-item span{color:var(--muted); font-size:.9rem;}
+
+    /* ====== Cards / Grid ====== */
+    .grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:18px;}
+    .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+    .card{
+      background:var(--card); border:1px solid #ffffff10;
+      border-radius:var(--radius); padding:18px;
+      box-shadow:var(--shadow);
+      transition:.28s ease;
+      transform:translateZ(0);
+    }
+    .card:hover{
+      transform:translateY(-8px);
+      border-color:#4fc3f744;
+      box-shadow:0 16px 50px rgba(79,195,247,.16);
+    }
+    .chip{
+      display:inline-block; padding:6px 10px; font-size:.85rem;
+      background:#ffffff10; border-radius:999px; margin:4px 6px 0 0;
+      border:1px solid #ffffff12; color:#cfe3ff;
+      transition:.25s ease;
+    }
+    .chip:hover{background:#4fc3f722; transform:translateY(-2px);}
+
+    /* ====== Skills ====== */
+    .skill{
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .skill .label{
+      display:flex; justify-content:space-between; font-size:.95rem;
+    }
+    .bar{
+      height:10px; background:#ffffff10; border-radius:999px; overflow:hidden;
+      position:relative;
+    }
+    .bar > i{
+      position:absolute; inset:0 auto 0 0;
+      width:0%;
+      background:linear-gradient(90deg,var(--primary),var(--primary2));
+      border-radius:999px;
+      box-shadow:0 0 14px #4fc3f799;
+      transition:1.4s ease;
+    }
+
+    /* ====== Timeline ====== */
+    .timeline{
+      display:grid; gap:14px;
+    }
+    .time-item{
+      padding:16px; border-left:3px solid var(--primary);
+      background:#ffffff06; border-radius:12px;
+      transition:.25s ease;
+    }
+    .time-item:hover{
+      border-left-color:var(--primary2);
+      transform:translateX(4px);
+      background:#ffffff0e;
+    }
+    .time-item h4{font-size:1.05rem;}
+    .time-item small{color:var(--muted);}
+
+    /* ====== Contact ====== */
+    .contact-wrap{
+      display:grid; grid-template-columns:1fr 1fr; gap:18px;
+    }
+    .contact-card{
+      display:grid; gap:12px;
+    }
+    .socials{display:flex; gap:10px; flex-wrap:wrap;}
+    .social-btn{
+      padding:10px 12px; border-radius:12px;
+      background:#ffffff0c; border:1px solid #ffffff12;
+      transition:.25s ease; font-weight:600; font-size:.9rem;
+    }
+    .social-btn:hover{
+      transform:translateY(-3px);
+      background:#ffffff14; border-color:#7c4dff55;
+    }
+    form{display:grid; gap:10px;}
+    input, textarea{
+      width:100%; padding:12px 14px; border-radius:12px;
+      background:#0a1022; color:var(--text);
+      border:1px solid #ffffff12; outline:none;
+      transition:.25s ease;
+      font-family:inherit;
+    }
+    input:focus, textarea:focus{
+      border-color:#4fc3f766; box-shadow:0 0 0 3px #4fc3f722;
+    }
+    textarea{min-height:130px; resize:vertical;}
+    .submit{
+      justify-self:start;
+    }
+
+    footer{
+      padding:20px 0 50px; color:var(--muted);
+      text-align:center; font-size:.9rem;
+    }
+
+    /* ====== Scroll Reveal (initial hidden state) ====== */
+    .reveal{
+      opacity:0; transform:translateY(18px);
+      transition:.9s ease;
+    }
+    .reveal.show{
+      opacity:1; transform:translateY(0);
+    }
+
+    /* ====== Animations ====== */
+    @keyframes fadeUp{
+      from{opacity:0; transform:translateY(18px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+
+    /* ====== Back-to-top ====== */
+    .top-btn{
+      position:fixed; right:18px; bottom:18px; z-index:9;
+      width:48px;height:48px;border-radius:50%;
+      display:grid; place-items:center;
+      background:linear-gradient(135deg,var(--primary),var(--primary2));
+      box-shadow:0 10px 30px #4fc3f744;
+      opacity:0; visibility:hidden; transform:translateY(10px);
+      transition:.25s ease;
+      font-weight:900;
+    }
+    .top-btn.show{
+      opacity:1; visibility:visible; transform:translateY(0);
+    }
+
+    /* ====== Responsive ====== */
+    @media(max-width:950px){
+      .hero-grid{grid-template-columns:1fr;}
+      .grid-3{grid-template-columns:1fr 1fr;}
+      .contact-wrap{grid-template-columns:1fr;}
+    }
+    @media(max-width:600px){
+      nav{padding:8px 12px;}
+      .nav-links{display:none;} /* simple mobile */
+      .hero h1{font-size:2.2rem;}
+      .grid-2, .grid-3{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background blobs -->
+  <div class="bg-blob blob1"></div>
+  <div class="bg-blob blob2"></div>
+  <div class="bg-blob blob3"></div>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>Chanchal Amauriya</div>
+    </div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="#contact">Hire Me</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero container" id="home">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge">🚀 Flutter Developer • 4+ Years Experience</div>
+        <h1>
+          Building <span class="gradient-text">Pixel-Perfect</span><br/>
+          Mobile & Web Apps
+        </h1>
+        <p class="hero-sub">
+          Innovative Flutter Developer with 4+ years experience in Clean Architecture,
+          Firebase, REST APIs, GetX & Riverpod. Delivered 10+ production apps with 100k+
+          downloads and 4.6 average rating.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View Projects</a>
+          <a class="btn" href="#contact">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Quick Info</h3>
+        <div class="mini">
+          <div class="mini-item">
+            <b>Location</b><span>Jaipur, Vaishali Nagar</span>
+          </div>
+          <div class="mini-item">
+            <b>Email</b><span>chanchalamauriya12345@gmail.com</span>
+          </div>
+          <div class="mini-item">
+            <b>Phone</b><span>+91 9870961930</span>
+          </div>
+          <div class="mini-item">
+            <b>Company</b><span>Eoxys IT Solution</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="container reveal" id="about">
+    <div class="section-title"><span></span> About Me</div>
+    <div class="card">
+      <p>
+        I’m <b>Chanchal Amauriya</b>, a Flutter developer focused on building fast, scalable,
+        user-friendly applications for Android, iOS and Web. I follow <b>MVVM & Clean Architecture</b>,
+        integrate <b>Firebase (Auth, Firestore, Cloud Functions)</b>, and automate releases using
+        <b>GitHub Actions & Fastlane</b>. I’m known for crisp UI delivery and client-centric solutions.
+      </p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="container reveal" id="skills">
+    <div class="section-title"><span></span> Skills</div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Languages</h3>
+        <div style="margin-top:10px">
+          <span class="chip">Dart</span>
+          <span class="chip">Java</span>
+          <span class="chip">Kotlin</span>
+          <span class="chip">SQL</span>
+          <span class="chip">C++</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Flutter & State</h3>
+        <div style="margin-top:10px">
+          <span class="chip">Flutter</span>
+          <span class="chip">GetX</span>
+          <span class="chip">Riverpod</span>
+          <span class="chip">Provider</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Backend / Cloud</h3>
+        <div style="margin-top:10px">
+          <span class="chip">Firebase Auth</span>
+          <span class="chip">Firestore</span>
+          <span class="chip">Cloud Functions</span>
+          <span class="chip">Storage</span>
+          <span class="chip">REST APIs</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card skill">
+        <div class="label"><b>Clean Architecture / MVVM</b><span>Expert</span></div>
+        <div class="bar"><i data-level="92"></i></div>
+      </div>
+      <div class="card skill">
+        <div class="label"><b>Firebase Integration</b><span>Advanced</span></div>
+        <div class="bar"><i data-level="88"></i></div>
+      </div>
+      <div class="card skill">
+        <div class="label"><b>CI/CD (GitHub Actions, Fastlane)</b><span>Advanced</span></div>
+        <div class="bar"><i data-level="85"></i></div>
+      </div>
+      <div class="card skill">
+        <div class="label"><b>Pixel Perfect UI</b><span>Expert</span></div>
+        <div class="bar"><i data-level="94"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="container reveal" id="projects">
+    <div class="section-title"><span></span> Projects</div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Posh Rides</h3>
+        <p>Ride-sharing platform with live tracking.</p>
+        <div style="margin-top:8px">
+          <span class="chip">Flutter</span><span class="chip">Firebase</span><span class="chip">Live GPS</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>BIDZ</h3>
+        <p>On-Demand Service Hiring Platform (Play Store).</p>
+        <div style="margin-top:8px">
+          <span class="chip">Flutter</span><span class="chip">REST APIs</span><span class="chip">GetX</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>OpenStatus</h3>
+        <p>Platform helping small businesses manage operations.</p>
+        <div style="margin-top:8px">
+          <span class="chip">Flutter</span><span class="chip">Firestore</span><span class="chip">Cloud Fn</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>SeekRoomie</h3>
+        <p>Secure platform to find compatible roommates.</p>
+        <div style="margin-top:8px">
+          <span class="chip">Flutter</span><span class="chip">Auth</span><span class="chip">Realtime</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Zip Cash</h3>
+        <p>Instant KYC-based micro-credit app.</p>
+        <div style="margin-top:8px">
+          <span class="chip">Flutter</span><span class="chip">KYC</span><span class="chip">Firebase</span>
+        </div>
+      </div>
+
+      <div class="card" style="display:grid;place-items:center;text-align:center">
+        <h3>+10 Apps Delivered</h3>
+        <p>100k+ downloads • 4.6 avg rating</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="container reveal" id="experience">
+    <div class="section-title"><span></span> Experience</div>
+
+    <div class="timeline">
+      <div class="time-item">
+        <h4>Flutter Developer — Freelance & Contract</h4>
+        <small>Eoxys IT Solution • 2023 – Present</small>
+        <ul style="margin-top:10px; padding-left:18px; color:var(--muted); line-height:1.8">
+          <li>Built & published 10+ cross-platform apps with 100k+ downloads and 4.6 avg rating.</li>
+          <li>Integrated Firebase Auth, Firestore & Cloud Functions for realtime features (+25% engagement).</li>
+          <li>Applied MVVM & Clean Architecture, reducing defects by ~40%.</li>
+          <li>Automated CI/CD via GitHub Actions + Fastlane, reducing release time from 3 days → 1 day.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="container reveal" id="education">
+    <div class="section-title"><span></span> Education</div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Bachelor of Computer Applications</h3>
+        <p>Dr. B.R. Ambedkar University, Agra</p>
+        <p style="margin-top:6px; color:#cfe3ff">2018 – 2021</p>
+      </div>
+      <div class="card">
+        <h3>Master of Computer Applications</h3>
+        <p>Rajasthan Technical University, Kota</p>
+        <p style="margin-top:6px; color:#cfe3ff">2021 – 2023</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="container reveal" id="contact">
+    <div class="section-title"><span></span> Contact</div>
+
+    <div class="contact-wrap">
+      <div class="card contact-card">
+        <h3>Let’s Build Something Awesome</h3>
+        <p>
+          I’m open for freelance / contract Flutter work.  
+          Drop a message and I’ll reply quickly.
+        </p>
+
+        <div class="mini">
+          <div class="mini-item"><b>Email</b><span>chanchalamauriya12345@gmail.com</span></div>
+          <div class="mini-item"><b>Phone</b><span>+91 9870961930</span></div>
+          <div class="mini-item"><b>Location</b><span>Jaipur, Rajasthan</span></div>
+        </div>
+
+        <div class="socials" style="margin-top:8px">
+          <a class="social-btn" href="#" target="_blank">LinkedIn</a>
+          <a class="social-btn" href="#" target="_blank">GitHub</a>
+          <a class="social-btn" href="#projects">Play Store Apps</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Quick Message</h3>
+        <form onsubmit="event.preventDefault(); alert('Thanks! Message sent (demo).');">
+          <input required placeholder="Your Name"/>
+          <input required type="email" placeholder="Your Email"/>
+          <textarea required placeholder="Your Message"></textarea>
+          <button class="btn btn-primary submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Chanchal Amauriya • Flutter Developer
+  </footer>
+
+  <a href="#home" class="top-btn" id="topBtn">↑</a>
+
+<script>
+  // year
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll(".reveal");
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("show");
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12});
+  reveals.forEach(r=>io.observe(r));
+
+  // Skill bars animate on reveal
+  const bars = document.querySelectorAll(".bar i");
+  const skillsSection = document.querySelector("#skills");
+  const ioBars = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        bars.forEach(b=>{
+          b.style.width = b.dataset.level + "%";
+        });
+        ioBars.disconnect();
+      }
+    });
+  }, {threshold:0.2});
+  ioBars.observe(skillsSection);
+
+  // Back-to-top
+  const topBtn = document.getElementById("topBtn");
+  window.addEventListener("scroll", ()=>{
+    if(window.scrollY > 500) topBtn.classList.add("show");
+    else topBtn.classList.remove("show");
+  });
+</script>
+</body>
+</html>
